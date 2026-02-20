@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Management Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="brand">
+        <h1>Workload Atlas</h1>
+        <p>Ship faster with clarity and focus.</p>
+      </div>
+      <div class="topbar-actions">
+        <label class="search">
+          <span>Search</span>
+          <input id="globalSearch" type="search" placeholder="Search tasks, projects" />
+        </label>
+        <button class="primary-btn" id="newTaskBtn" type="button">New task</button>
+        <button class="ghost-btn" id="inviteBtn" type="button">Invite</button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="workspace">
+        <h2>Workspaces</h2>
+        <ul>
+          <li class="active">Studio North</li>
+          <li>Edge Lab</li>
+          <li>Focus Ops</li>
+        </ul>
+      </div>
+      <div class="workspace">
+        <h2>Projects</h2>
+        <ul>
+          <li class="active">Product Launch</li>
+          <li>Mobile Redesign</li>
+          <li>Customer Onboarding</li>
+        </ul>
+      </div>
+      <div class="workspace">
+        <h2>Teams</h2>
+        <ul>
+          <li>Design</li>
+          <li>Engineering</li>
+          <li>Marketing</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="summary">
+        <div class="summary-card">
+          <h3>Progress</h3>
+          <p id="progressValue">0%</p>
+          <div class="progress">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <h3>Open tasks</h3>
+          <p id="openTasks">0</p>
+          <span>Across all columns</span>
+        </div>
+        <div class="summary-card">
+          <h3>Overdue</h3>
+          <p id="overdueTasks">0</p>
+          <span>Need attention</span>
+        </div>
+        <div class="summary-card">
+          <h3>Team load</h3>
+          <p id="teamLoad">0%</p>
+          <span>Capacity used</span>
+        </div>
+      </section>
+
+      <section class="project-header">
+        <div>
+          <h2>Product Launch</h2>
+          <p>Owner: Maya Singh • Deadline: Mar 18</p>
+        </div>
+        <div class="filters">
+          <label>
+            <span>Status</span>
+            <select id="statusFilter">
+              <option value="">All</option>
+              <option value="backlog">Backlog</option>
+              <option value="in-progress">In Progress</option>
+              <option value="review">Review</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label>
+            <span>Assignee</span>
+            <select id="assigneeFilter">
+              <option value="">Anyone</option>
+            </select>
+          </label>
+          <label>
+            <span>Priority</span>
+            <select id="priorityFilter">
+              <option value="">Any</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <nav class="tabs">
+        <button class="tab active" data-view="board">Board</button>
+        <button class="tab" data-view="list">List</button>
+        <button class="tab" data-view="calendar">Calendar</button>
+        <button class="tab" data-view="timeline">Timeline</button>
+        <button class="tab" data-view="reports">Reports</button>
+      </nav>
+
+      <section class="views">
+        <section class="view board-view active" data-view="board">
+          <div class="kanban" id="kanbanBoard"></div>
+        </section>
+
+        <section class="view list-view" data-view="list">
+          <table class="task-table">
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Assignee</th>
+                <th>Priority</th>
+                <th>Due</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="taskTableBody"></tbody>
+          </table>
+        </section>
+
+        <section class="view calendar-view" data-view="calendar">
+          <div class="calendar-header">
+            <div>
+              <h3 id="calendarTitle">Calendar</h3>
+              <p>Due dates across the schedule.</p>
+            </div>
+            <div class="calendar-controls">
+              <div class="calendar-toggle">
+                <button class="ghost-btn active" id="calendarMonth" type="button">Month</button>
+                <button class="ghost-btn" id="calendarWeek" type="button">Week</button>
+              </div>
+              <input id="calendarPicker" type="date" aria-label="Jump to date" />
+              <button class="ghost-btn" id="calendarPrev" type="button">Prev</button>
+              <button class="ghost-btn" id="calendarNext" type="button">Next</button>
+            </div>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+
+        <section class="view timeline-view" data-view="timeline">
+          <div class="timeline-header">
+            <div>
+              <h3>Timeline</h3>
+              <p>Upcoming schedule by due date.</p>
+            </div>
+          </div>
+          <div class="timeline-list" id="timelineList"></div>
+        </section>
+
+        <section class="view reports-view" data-view="reports">
+          <div class="reports-container">
+            <h2>Reports & Analytics</h2>
+            
+            <div class="kpi-section">
+              <div class="kpi-card">
+                <div class="kpi-value" id="kpiCompletion">0%</div>
+                <div class="kpi-label">Completion Rate</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-value" id="kpiOnTime">0%</div>
+                <div class="kpi-label">On-Time Delivery</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-value" id="kpiAvgTime">0d</div>
+                <div class="kpi-label">Avg Completion Time</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-value" id="kpiOverdue">0</div>
+                <div class="kpi-label">Overdue Tasks</div>
+              </div>
+            </div>
+
+            <div class="reports-grid">
+              <div class="report-card">
+                <h3>Status Distribution</h3>
+                <div id="statusChart" class="chart"></div>
+              </div>
+
+              <div class="report-card">
+                <h3>Priority Breakdown</h3>
+                <div id="priorityChart" class="chart"></div>
+              </div>
+
+              <div class="report-card">
+                <h3>Workload by Team Member</h3>
+                <div id="workloadChart" class="chart workload-chart"></div>
+              </div>
+
+              <div class="report-card">
+                <h3>Team Performance</h3>
+                <div id="performanceChart" class="chart performance-chart"></div>
+              </div>
+
+              <div class="report-card full-width">
+                <h3>Task Timeline Health</h3>
+                <div id="timelineHealthChart" class="chart timeline-health"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <aside class="detail-panel" id="detailPanel">
+      <div class="panel-header">
+        <h3>Task details</h3>
+        <button class="icon-btn" id="closeDetail" aria-label="Close details">×</button>
+      </div>
+      <div id="detailContent" class="panel-content">
+        <p>Select a task to see details.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal hidden" id="taskModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Create new task</h3>
+        <button class="icon-btn" id="closeModal" aria-label="Close modal">×</button>
+      </div>
+      <form id="taskForm">
+        <label>
+          <span>Title</span>
+          <input id="taskTitle" type="text" required />
+        </label>
+        <label>
+          <span>Assignee</span>
+          <input id="taskAssignee" type="text" placeholder="Name" required />
+        </label>
+        <label>
+          <span>Priority</span>
+          <select id="taskPriority">
+            <option>High</option>
+            <option selected>Medium</option>
+            <option>Low</option>
+          </select>
+        </label>
+        <label>
+          <span>Due date</span>
+          <input id="taskDue" type="date" required />
+        </label>
+        <label>
+          <span>Start date</span>
+          <input id="taskStart" type="date" required />
+        </label>
+        <label>
+          <span>Status</span>
+          <select id="taskStatus">
+            <option value="backlog">Backlog</option>
+            <option value="in-progress" selected>In Progress</option>
+            <option value="review">Review</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <label>
+          <span>Tags (comma separated)</span>
+          <input id="taskTags" type="text" placeholder="design, ui" />
+        </label>
+        <button class="primary-btn" type="submit">Add task</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
